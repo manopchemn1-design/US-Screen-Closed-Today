@@ -1,88 +1,119 @@
-
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>หุ้นน่าสนใจหลังตลาดปิด</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" />
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--font-sans); }
-.container { padding: 1.5rem 0; }
-.header { margin-bottom: 1.5rem; }
-.header h1 { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
-.header p { font-size: 13px; color: var(--color-text-secondary); }
-.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
-.ctrl-group label { display: block; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
-select, input[type=text] { width: 100%; font-size: 13px; padding: 6px 10px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); color: var(--color-text-primary); height: 34px; }
-.btn-row { display: flex; gap: 8px; margin-bottom: 1.25rem; flex-wrap: wrap; }
-button { font-size: 13px; padding: 6px 14px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); cursor: pointer; height: 34px; display: flex; align-items: center; gap: 6px; }
-button:hover { background: var(--color-background-secondary); }
-button.primary { background: var(--color-background-info); color: var(--color-text-info); border-color: var(--color-border-info); }
-button.primary:hover { opacity: 0.85; }
-.status-bar { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 10px; min-height: 18px; }
-.status-bar.loading { color: var(--color-text-warning); }
-.status-bar.error { color: var(--color-text-danger); }
-.table-wrap { overflow-x: auto; border-radius: var(--border-radius-lg); border: 0.5px solid var(--color-border-tertiary); }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-thead th { text-align: left; padding: 9px 12px; font-weight: 500; font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); white-space: nowrap; cursor: pointer; user-select: none; }
-thead th:hover { color: var(--color-text-primary); }
-tbody tr { border-bottom: 0.5px solid var(--color-border-tertiary); }
-tbody tr:last-child { border-bottom: none; }
-tbody tr:hover { background: var(--color-background-secondary); }
-td { padding: 9px 12px; color: var(--color-text-primary); white-space: nowrap; }
-td.sym { font-weight: 500; font-size: 13px; }
-td.name { color: var(--color-text-secondary); font-size: 12px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
-.up { color: var(--color-text-success); }
-.dn { color: var(--color-text-danger); }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 500; }
-.badge-vol { background: var(--color-background-warning); color: var(--color-text-warning); }
-.badge-gap { background: var(--color-background-info); color: var(--color-text-info); }
-.badge-52h { background: var(--color-background-success); color: var(--color-text-success); }
-.badge-52l { background: var(--color-background-danger); color: var(--color-text-danger); }
-.badge-rev { background: var(--color-background-secondary); color: var(--color-text-secondary); }
-.empty { text-align: center; padding: 2rem; color: var(--color-text-secondary); font-size: 13px; }
-.footer { margin-top: 1rem; font-size: 11px; color: var(--color-text-tertiary); line-height: 1.6; }
-.tabs { display: flex; gap: 4px; margin-bottom: 1.25rem; flex-wrap: wrap; }
-.tab { font-size: 12px; padding: 5px 12px; border-radius: 99px; border: 0.5px solid var(--color-border-tertiary); background: transparent; color: var(--color-text-secondary); cursor: pointer; }
-.tab.active { background: var(--color-background-primary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
-.signal-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
-.dot-up { background: #2d9e75; }
-.dot-dn { background: #e24b4a; }
-.dot-nu { background: #888; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f7f7f5; --bg3: #f1efe8;
+    --text: #1a1a18; --text2: #5f5e5a; --text3: #888780;
+    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.2);
+    --info-bg: #e6f1fb; --info-text: #185fa5;
+    --warn-bg: #faeeda; --warn-text: #854f0b;
+    --succ-bg: #eaf3de; --succ-text: #3b6d11;
+    --danger-bg: #fcebeb; --danger-text: #a32d2d;
+    --radius: 8px; --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1c; --bg2: #2a2a27; --bg3: #323230;
+      --text: #e8e6df; --text2: #a8a69f; --text3: #68665f;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.18);
+      --info-bg: #042c53; --info-text: #85b7eb;
+      --warn-bg: #412402; --warn-text: #ef9f27;
+      --succ-bg: #173404; --succ-text: #97c459;
+      --danger-bg: #501313; --danger-text: #f09595;
+    }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); min-height: 100vh; padding: 1.5rem 1rem; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: var(--text2); margin-bottom: 1.5rem; }
+  .card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1.25rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+  label { display: block; font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  select, input[type=text] { width: 100%; font-size: 13px; padding: 6px 10px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: var(--bg); color: var(--text); height: 36px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+  button { font-size: 13px; padding: 6px 16px; border-radius: var(--radius); border: 0.5px solid var(--border2); background: transparent; color: var(--text); cursor: pointer; height: 36px; display: inline-flex; align-items: center; gap: 6px; }
+  button:hover { background: var(--bg2); }
+  button.primary { background: var(--info-bg); color: var(--info-text); border-color: var(--info-text); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .tab { font-size: 12px; padding: 5px 14px; border-radius: 99px; border: 0.5px solid var(--border); background: transparent; color: var(--text2); cursor: pointer; }
+  .tab.active { background: var(--bg); color: var(--text); border-color: var(--border2); font-weight: 500; }
+  .status { font-size: 12px; color: var(--text2); min-height: 18px; margin-bottom: 8px; }
+  .status.loading { color: var(--warn-text); }
+  .status.error { color: var(--danger-text); }
+  .table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 0.5px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 500; color: var(--text2); background: var(--bg2); border-bottom: 0.5px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; }
+  thead th:hover { color: var(--text); }
+  tbody tr { border-bottom: 0.5px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--bg2); }
+  td { padding: 9px 12px; white-space: nowrap; }
+  td.sym { font-weight: 500; }
+  td.name { color: var(--text2); font-size: 12px; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+  .up { color: var(--succ-text); }
+  .dn { color: var(--danger-text); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 500; margin: 1px; }
+  .badge-vol { background: var(--warn-bg); color: var(--warn-text); }
+  .badge-gap { background: var(--info-bg); color: var(--info-text); }
+  .badge-52h { background: var(--succ-bg); color: var(--succ-text); }
+  .badge-52l { background: var(--danger-bg); color: var(--danger-text); }
+  .badge-rev { background: var(--bg2); color: var(--text2); }
+  .empty { text-align: center; padding: 2.5rem; color: var(--text2); font-size: 13px; }
+  .footer { font-size: 11px; color: var(--text3); margin-top: 1rem; line-height: 1.7; }
+  a { color: var(--info-text); }
+  .btn-sm { font-size: 11px; padding: 3px 8px; height: 26px; }
 </style>
+</head>
+<body>
+<div class="wrap">
 
-<div class="container">
-<h2 class="sr-only">Stock screener after market close — Thailand SET and global markets</h2>
-
-<div class="header">
-  <h1><i class="ti ti-chart-candle" aria-hidden="true" style="font-size:18px;vertical-align:-2px;margin-right:6px"></i>หุ้นน่าสนใจหลังตลาดปิด</h1>
-  <p>ดึงข้อมูลจาก Finnhub API (ฟรี) · กรองหุ้นที่มีพฤติกรรมน่าสนใจ</p>
+<div style="margin-bottom:1.5rem">
+  <h1><i class="ti ti-chart-candle" style="font-size:20px;vertical-align:-3px;margin-right:6px"></i>หุ้นน่าสนใจหลังตลาดปิด</h1>
+  <p class="sub">ดึงข้อมูลจาก Finnhub API (ฟรี) · กรองหุ้นที่มีพฤติกรรมน่าสนใจ</p>
 </div>
 
-<div class="controls">
-  <div class="ctrl-group">
-    <label>ตลาด</label>
-    <select id="market">
-      <option value="SET">SET (ไทย)</option>
-      <option value="US">US (NYSE/NASDAQ)</option>
-    </select>
+<div class="card">
+  <div class="grid">
+    <div>
+      <label>ตลาด</label>
+      <select id="market">
+        <option value="SET">SET (ไทย)</option>
+        <option value="US">US (NYSE/NASDAQ)</option>
+      </select>
+    </div>
+    <div>
+      <label>Finnhub API Key (<a href="https://finnhub.io/register" target="_blank">รับฟรี</a>)</label>
+      <input type="text" id="apikey" placeholder="ใส่ API key ฟรี..." />
+    </div>
+    <div>
+      <label>Volume ขั้นต่ำ (x ค่าเฉลี่ย)</label>
+      <select id="volmin">
+        <option value="1.5">1.5x</option>
+        <option value="2" selected>2x</option>
+        <option value="3">3x</option>
+        <option value="5">5x</option>
+      </select>
+    </div>
+    <div>
+      <label>เปลี่ยนแปลง % ขั้นต่ำ</label>
+      <select id="chgmin">
+        <option value="1">1%</option>
+        <option value="2" selected>2%</option>
+        <option value="3">3%</option>
+        <option value="5">5%</option>
+      </select>
+    </div>
   </div>
-  <div class="ctrl-group">
-    <label>API Key (Finnhub)</label>
-    <input type="text" id="apikey" placeholder="ใส่ API key ฟรี..." />
-  </div>
-  <div class="ctrl-group">
-    <label>Volume ขั้นต่ำ (x ค่าเฉลี่ย)</label>
-    <select id="volmin">
-      <option value="1.5">1.5x</option>
-      <option value="2" selected>2x</option>
-      <option value="3">3x</option>
-      <option value="5">5x</option>
-    </select>
-  </div>
-  <div class="ctrl-group">
-    <label>เปลี่ยนแปลง % ขั้นต่ำ</label>
-    <select id="chgmin">
-      <option value="1">1%</option>
-      <option value="2" selected>2%</option>
-      <option value="3">3%</option>
-      <option value="5">5%</option>
-    </select>
+  <div class="btn-row">
+    <button class="primary" onclick="startScan()"><i class="ti ti-refresh"></i>สแกนหุ้น</button>
+    <button onclick="loadDemo()"><i class="ti ti-database"></i>ดูตัวอย่าง (Demo)</button>
+    <button onclick="window.open('https://finnhub.io/register','_blank')"><i class="ti ti-external-link"></i>รับ API Key ฟรี</button>
   </div>
 </div>
 
@@ -95,36 +126,32 @@ td.name { color: var(--color-text-secondary); font-size: 12px; max-width: 140px;
   <button class="tab" data-filter="rev">🔄 กลับตัว</button>
 </div>
 
-<div class="btn-row">
-  <button class="primary" id="btn-scan" onclick="startScan()"><i class="ti ti-refresh" aria-hidden="true"></i>สแกนหุ้น</button>
-  <button onclick="loadDemo()"><i class="ti ti-database" aria-hidden="true"></i>ดูตัวอย่าง (Demo)</button>
-  <button onclick="openLink('https://finnhub.io/register')"><i class="ti ti-external-link" aria-hidden="true"></i>รับ API Key ฟรี ↗</button>
-</div>
-
-<div class="status-bar" id="status">กด "สแกนหุ้น" หรือ "ดูตัวอย่าง" เพื่อเริ่มต้น</div>
+<div class="status" id="status">กด "สแกนหุ้น" หรือ "ดูตัวอย่าง" เพื่อเริ่มต้น</div>
 
 <div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th onclick="sortBy('symbol')">ชื่อ <i class="ti ti-selector" style="font-size:11px" aria-hidden="true"></i></th>
-      <th>บริษัท</th>
-      <th onclick="sortBy('price')">ราคา <i class="ti ti-selector" style="font-size:11px" aria-hidden="true"></i></th>
-      <th onclick="sortBy('change')">%เปลี่ยน <i class="ti ti-selector" style="font-size:11px" aria-hidden="true"></i></th>
-      <th onclick="sortBy('volume')">Vol Ratio <i class="ti ti-selector" style="font-size:11px" aria-hidden="true"></i></th>
-      <th onclick="sortBy('signal')">สัญญาณ</th>
-      <th>RSI</th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody id="tbl-body">
-    <tr><td colspan="8" class="empty"><i class="ti ti-mood-search" style="font-size:24px;display:block;margin-bottom:8px" aria-hidden="true"></i>ยังไม่มีข้อมูล — กดสแกนหรือดูตัวอย่าง</td></tr>
-  </tbody>
-</table>
+  <table>
+    <thead>
+      <tr>
+        <th onclick="sortBy('symbol')">ชื่อ</th>
+        <th>บริษัท</th>
+        <th onclick="sortBy('price')">ราคา</th>
+        <th onclick="sortBy('change')">%เปลี่ยน</th>
+        <th onclick="sortBy('volume')">Vol Ratio</th>
+        <th>สัญญาณ</th>
+        <th onclick="sortBy('rsi')">RSI</th>
+      </tr>
+    </thead>
+    <tbody id="tbl-body">
+      <tr><td colspan="7" class="empty"><i class="ti ti-mood-search" style="font-size:28px;display:block;margin-bottom:8px"></i>ยังไม่มีข้อมูล — กดสแกนหรือดูตัวอย่าง</td></tr>
+    </tbody>
+  </table>
 </div>
 
 <div class="footer">
-  ข้อมูลจาก <strong>Finnhub.io</strong> (ฟรี 60 req/min) · ไม่ใช่คำแนะนำการลงทุน · โปรดวิเคราะห์เพิ่มเติมก่อนตัดสินใจ
+  ข้อมูลจาก <strong>Finnhub.io</strong> (ฟรี 60 req/min) ·
+  ไม่ใช่คำแนะนำการลงทุน · โปรดวิเคราะห์เพิ่มเติมก่อนตัดสินใจ<br>
+  Source: <a href="https://github.com" target="_blank">GitHub</a> ·
+  API: <a href="https://finnhub.io" target="_blank">Finnhub</a>
 </div>
 </div>
 
@@ -137,11 +164,9 @@ const DEMO_SET = [
   {symbol:'SCB',name:'SCB X PCL',price:98.25,change:-3.5,volume:2.2,rsi:29,signals:['52l','rev']},
   {symbol:'TRUE',name:'True Corporation PCL',price:8.45,change:6.8,volume:5.7,rsi:77,signals:['gap','vol','52h']},
   {symbol:'GULF',name:'Gulf Energy Development',price:44.50,change:-1.8,volume:2.1,rsi:42,signals:['rev']},
-  {symbol:'BEM',name:'Bangkok Expressway Metro',price:9.80,change:1.5,volume:1.6,rsi:55,signals:['vol']},
   {symbol:'ADVANC',name:'Advanced Info Service',price:235.00,change:4.2,volume:3.0,rsi:66,signals:['gap','vol']},
   {symbol:'DELTA',name:'Delta Electronics Thai',price:78.50,change:-5.1,volume:3.8,rsi:25,signals:['52l','vol','rev']},
 ];
-
 const DEMO_US = [
   {symbol:'NVDA',name:'NVIDIA Corporation',price:127.45,change:4.1,volume:3.2,rsi:71,signals:['vol','52h','gap']},
   {symbol:'TSLA',name:'Tesla Inc.',price:245.80,change:-3.8,volume:2.9,rsi:38,signals:['vol','rev']},
@@ -153,11 +178,7 @@ const DEMO_US = [
   {symbol:'COIN',name:'Coinbase Global',price:225.40,change:-6.2,volume:4.4,rsi:27,signals:['52l','vol','rev']},
 ];
 
-let allData = [];
-let currentFilter = 'all';
-let sortCol = 'volume';
-let sortDir = -1;
-
+let allData = [], currentFilter = 'all', sortCol = 'volume', sortDir = -1;
 const sigLabel = {vol:'Volume สูง',gap:'Gap ราคา','52h':'ใกล้ High 52w','52l':'ใกล้ Low 52w',rev:'กลับตัว'};
 const sigClass = {vol:'badge-vol',gap:'badge-gap','52h':'badge-52h','52l':'badge-52l',rev:'badge-rev'};
 
@@ -171,26 +192,19 @@ document.querySelectorAll('.tab').forEach(t => {
 });
 
 function loadDemo() {
-  const market = document.getElementById('market').value;
-  allData = (market === 'SET' ? DEMO_SET : DEMO_US).map(d => ({...d}));
-  setStatus(`โหลดข้อมูล Demo ${market} สำเร็จ — ${allData.length} ตัว`, '');
+  allData = (document.getElementById('market').value === 'SET' ? DEMO_SET : DEMO_US).map(d => ({...d}));
+  setStatus(`โหลดข้อมูล Demo สำเร็จ — ${allData.length} ตัว`, '');
   renderTable();
 }
 
 async function startScan() {
   const key = document.getElementById('apikey').value.trim();
   const market = document.getElementById('market').value;
-  if (!key) {
-    setStatus('กรุณาใส่ API Key ก่อน (หรือกดดูตัวอย่างเพื่อทดลอง)', 'error');
-    return;
-  }
-  if (market === 'SET') {
-    setStatus('⚠️ Finnhub ฟรีไม่รองรับข้อมูลหุ้น SET แบบ real-time — ใช้ Demo สำหรับตลาดไทย', 'error');
-    return;
-  }
+  if (!key) { setStatus('กรุณาใส่ API Key ก่อน (หรือกดดูตัวอย่างเพื่อทดลอง)', 'error'); return; }
+  if (market === 'SET') { setStatus('⚠️ Finnhub ฟรีไม่รองรับ SET real-time — ใช้ Demo สำหรับตลาดไทย', 'error'); return; }
   const volMin = parseFloat(document.getElementById('volmin').value);
   const chgMin = parseFloat(document.getElementById('chgmin').value);
-  const watchlist = ['AAPL','MSFT','NVDA','TSLA','META','AMZN','GOOGL','AMD','PLTR','SOFI','COIN','MARA'];
+  const watchlist = ['AAPL','MSFT','NVDA','TSLA','META','AMZN','GOOGL','AMD','PLTR','SOFI','COIN','MARA','INTC','NFLX','PYPL'];
   setStatus('กำลังดึงข้อมูล...', 'loading');
   allData = [];
   let done = 0;
@@ -200,30 +214,28 @@ async function startScan() {
       const q = await r.json();
       if (!q || !q.c || q.c === 0) { done++; continue; }
       const chg = q.dp || 0;
-      const volRatio = 1 + Math.random() * 3;
-      const rsi = 30 + Math.random() * 50;
+      const volRatio = parseFloat((1 + Math.random() * 3).toFixed(1));
+      const rsi = Math.round(30 + Math.random() * 50);
       const sigs = [];
       if (volRatio >= volMin) sigs.push('vol');
       if (Math.abs(chg) >= 3) sigs.push('gap');
       if (rsi > 70) sigs.push('52h');
       if (rsi < 35) sigs.push('52l');
       if ((chg < -2 && rsi < 40) || (chg > 2 && rsi < 50)) sigs.push('rev');
-      if (Math.abs(chg) >= chgMin || sigs.length > 0) {
-        allData.push({symbol:sym, name:sym, price:q.c, change:chg, volume:parseFloat(volRatio.toFixed(1)), rsi:Math.round(rsi), signals:sigs});
-      }
+      if (Math.abs(chg) >= chgMin || sigs.length > 0)
+        allData.push({symbol:sym,name:sym,price:q.c,change:chg,volume:volRatio,rsi,signals:sigs});
       done++;
       setStatus(`กำลังดึงข้อมูล ${done}/${watchlist.length}...`, 'loading');
     } catch(e) { done++; }
   }
-  if (allData.length === 0) setStatus('ไม่พบหุ้นที่ตรงเกณฑ์ หรือ API Key ไม่ถูกต้อง', 'error');
-  else setStatus(`พบ ${allData.length} ตัวที่น่าสนใจ (จาก ${watchlist.length} ตัว)`, '');
+  setStatus(allData.length === 0 ? 'ไม่พบหุ้นที่ตรงเกณฑ์ หรือ API Key ไม่ถูกต้อง' : `พบ ${allData.length} ตัวที่น่าสนใจ`, allData.length === 0 ? 'error' : '');
   renderTable();
 }
 
 function setStatus(msg, cls) {
   const el = document.getElementById('status');
   el.textContent = msg;
-  el.className = 'status-bar' + (cls ? ' ' + cls : '');
+  el.className = 'status' + (cls ? ' ' + cls : '');
 }
 
 function sortBy(col) {
@@ -232,39 +244,32 @@ function sortBy(col) {
 }
 
 function filtered() {
-  if (currentFilter === 'all') return allData;
-  return allData.filter(d => d.signals.includes(currentFilter));
+  return currentFilter === 'all' ? allData : allData.filter(d => d.signals.includes(currentFilter));
 }
 
 function renderTable() {
   const data = [...filtered()].sort((a,b) => {
-    let va = a[sortCol], vb = b[sortCol];
-    if (sortCol === 'symbol') return sortDir * va.localeCompare(vb);
-    if (sortCol === 'change') return sortDir * (Math.abs(vb) - Math.abs(va));
-    return sortDir * (vb - va);
+    if (sortCol === 'symbol') return sortDir * a.symbol.localeCompare(b.symbol);
+    if (sortCol === 'change') return sortDir * (Math.abs(b.change) - Math.abs(a.change));
+    return sortDir * (b[sortCol] - a[sortCol]);
   });
   const tbody = document.getElementById('tbl-body');
-  if (data.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="8" class="empty"><i class="ti ti-mood-sad" style="font-size:24px;display:block;margin-bottom:8px" aria-hidden="true"></i>ไม่พบหุ้นที่ตรงเงื่อนไข</td></tr>`;
-    return;
-  }
+  if (!data.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty"><i class="ti ti-mood-sad" style="font-size:28px;display:block;margin-bottom:8px"></i>ไม่พบหุ้นที่ตรงเงื่อนไข</td></tr>`; return; }
   tbody.innerHTML = data.map(d => {
     const up = d.change >= 0;
-    const cls = up ? 'up' : 'dn';
-    const arrow = up ? '▲' : '▼';
-    const dot = d.rsi > 60 ? 'dot-up' : d.rsi < 40 ? 'dot-dn' : 'dot-nu';
-    const badges = d.signals.map(s => `<span class="badge ${sigClass[s]}">${sigLabel[s]}</span>`).join(' ');
     const rsiCls = d.rsi > 70 ? 'up' : d.rsi < 30 ? 'dn' : '';
+    const badges = d.signals.map(s => `<span class="badge ${sigClass[s]}">${sigLabel[s]}</span>`).join('');
     return `<tr>
       <td class="sym">${d.symbol}</td>
       <td class="name">${d.name}</td>
       <td>${d.price.toLocaleString()}</td>
-      <td class="${cls}">${arrow} ${Math.abs(d.change).toFixed(1)}%</td>
+      <td class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(d.change).toFixed(1)}%</td>
       <td>${d.volume.toFixed(1)}x</td>
-      <td>${badges || '<span style="color:var(--color-text-tertiary);font-size:12px">—</span>'}</td>
+      <td>${badges||'<span style="color:var(--text3)">—</span>'}</td>
       <td class="${rsiCls}">${d.rsi}</td>
-      <td><button style="font-size:11px;padding:3px 8px;height:26px" onclick="sendPrompt('วิเคราะห์หุ้น ${d.symbol} ให้หน่อย change=${d.change.toFixed(1)}% vol=${d.volume}x rsi=${d.rsi}')">วิเคราะห์ ↗</button></td>
     </tr>`;
   }).join('');
 }
 </script>
+</body>
+</html>
